@@ -1,9 +1,26 @@
+# Map details CSV
 map_details.csv
+
+
+
+# Example map template (replace ascent with actual name like ascent, bind, etc.)
 images/ascent/map.jpg
 images/ascent/siteA.jpg
 images/ascent/siteB.jpg
-images/ascent/trips/trips_demo.jpg
-images/ascent/cameras/cameras_demo.jpg
-images/ascent/oneways/oneways_demo.jpg
-DEFAULTS_LOADED.txt
+images/ascent/siteC.jpg
 
+
+
+# Site-specific gallery folders
+
+images/ascent/A_trips/A_trips_demo.jpg
+images/ascent/A_oneways/A_oneways_demo.jpg
+images/ascent/A_cameras/A_cameras_demo.jpg
+
+images/ascent/B_trips/B_trips_demo.jpg
+images/ascent/B_oneways/B_oneways_demo.jpg
+images/ascent/B_cameras/B_cameras_demo.jpg
+
+
+# Everything loaded
+DEFAULTS_LOADED.txt

@@ -54,12 +54,10 @@ public final class AppData {
 
             for (String rel : entries) {
                 Path out = root.resolve(rel);
-                if (Files.notExists(out)) {
-                    Files.createDirectories(out.getParent());
-                    try (InputStream in = AppData.class.getResourceAsStream("/" + rel)) {
-                        if (in == null) continue; // skip missing
-                        Files.copy(in, out, StandardCopyOption.REPLACE_EXISTING);
-                    }
+                Files.createDirectories(out.getParent());
+                try (InputStream in = AppData.class.getResourceAsStream("/" + rel)) {
+                    if (in == null) continue; // skip missing
+                    Files.copy(in, out, StandardCopyOption.REPLACE_EXISTING);
                 }
             }
         } catch (Exception e) {
