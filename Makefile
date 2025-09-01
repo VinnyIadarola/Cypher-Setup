@@ -80,3 +80,13 @@ win-installer:
 		--win-menu \
 		--win-shortcut \
 		--dest $(EXE_DIR)
+
+clean-installer:
+	@if exist $(EXE_DIR)\"Cypher Setup-1.0.exe" del $(EXE_DIR)\"Cypher Setup-1.0.exe"
+
+
+total-installer: clean clean-jar clean-installer all jar win-installer
+	@echo "Full installer build finished."
+
+total-clean: clean clean-jar clean-installer c.lean-app
+	@echo "Full clean complete"
