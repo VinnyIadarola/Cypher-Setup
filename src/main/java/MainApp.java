@@ -1,4 +1,21 @@
-// --- Filename: MainApp.java
+/**
+ * MainApp.java
+ * 
+ * Entry point for the Cypher Setup JavaFX application.
+ * Handles UI navigation, scene management, and user interactions
+ * for Valorant map setups, site selection, and gallery management.
+ * 
+ * @author: Vincent Iadarola
+ * Date: 8/31/2025
+ */
+ 
+/**
+ * MainApp class
+ * 
+ * Extends JavaFX Application. Manages the main window, scene transitions,
+ * and persistent UI state. Integrates with AppState and AppData for
+ * model and data operations.
+ */
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -32,6 +49,10 @@ public class MainApp extends Application {
     private Stage stage;
     private final AppState state = new AppState();
 
+    /**
+     * Entry point for JavaFX application.
+     * Initializes main window, loads default data, and shows title scene.
+     */
     @Override
     public void start(Stage primaryStage) throws Exception {
         this.stage = primaryStage;
@@ -50,6 +71,10 @@ public class MainApp extends Application {
         stage.show();
     }
 
+    /**
+     * Creates the title scene with app name and start button.
+     * @return Scene for the title screen.
+     */
     private Scene titleScene() {
         VBox root = new VBox();
         root.getStyleClass().add("title-container");
@@ -69,6 +94,11 @@ public class MainApp extends Application {
         return new Scene(root);
     }
 
+    /**
+     * Creates the map selection scene.
+     * Displays available maps and preview image.
+     * @return Scene for map selection.
+     */
     private Scene mapSelectScene() {
         BorderPane root = new BorderPane();
         root.getStyleClass().add("main-container");
@@ -87,7 +117,6 @@ public class MainApp extends Application {
         StackPane previewContainer = new StackPane(preview);
         previewContainer.getStyleClass().add("preview-container");
 
-        // === Persist & respect user-sized viewport ===
         applyPersistentContentSize(previewContainer);
 
         // Cap image to container
@@ -145,6 +174,11 @@ public class MainApp extends Application {
         return createStyledScene(root);
     }
 
+    /**
+     * Creates the site selection scene for the selected map.
+     * Allows user to choose site A/B/C and preview site images.
+     * @return Scene for site selection.
+     */
     private Scene siteSelectScene() {
         ValorantMap map = state.selectedMap;
         BorderPane root = new BorderPane();
@@ -170,7 +204,6 @@ public class MainApp extends Application {
         StackPane siteContainer = new StackPane(siteImg);
         siteContainer.getStyleClass().add("site-container");
 
-        // === Persist & respect user-sized viewport ===
         applyPersistentContentSize(siteContainer);
 
         // Cap image to container
@@ -209,20 +242,35 @@ public class MainApp extends Application {
         return createStyledScene(root);
     }
 
+    /**
+     * Updates the site image preview for the given site.
+     * @param siteImg ImageView to update
+     * @param map ValorantMap object
+     * @param site Site character ('A', 'B', 'C')
+     * @param lastSitePreview Array holding last previewed site
+     */
     private void showSitePreview(ImageView siteImg, ValorantMap map, char site, char[] lastSitePreview) {
         try { siteImg.setImage(map.getSiteImage(site)); lastSitePreview[0] = site; } catch (Exception ignored) {}
     }
 
+    /**
+     * Navigates to the gallery scene for the selected site.
+     * @param site Site character ('A', 'B', 'C')
+     */
     private void goToGalleriesWithSite(char site) {
         state.selectedSite = site;
         switchScene(galleryScene());
     }
 
+    /**
+     * Creates the gallery scene for the selected map and site.
+     * Allows navigation and management of gallery images.
+     * @return Scene for gallery view.
+     */
     private Scene galleryScene() {
         BorderPane root = new BorderPane();
         root.getStyleClass().add("main-container");
 
-        // Top bar
         Button back = new Button("← Back");
         back.getStyleClass().addAll("back-button", "secondary-button");
         back.setOnAction(e -> switchScene(siteSelectScene()));
@@ -246,7 +294,6 @@ public class MainApp extends Application {
         topBar.setRight(topRight);
         root.setTop(topBar);
 
-        // Center image
         ImageView iv = new ImageView();
         iv.getStyleClass().add("gallery-image");
         iv.setPreserveRatio(true);
@@ -255,14 +302,11 @@ public class MainApp extends Application {
         StackPane imageContainer = new StackPane(iv);
         imageContainer.getStyleClass().add("gallery-container");
 
-        // === Persist & respect user-sized viewport ===
         applyPersistentContentSize(imageContainer);
 
-        // Cap image to container
         iv.fitWidthProperty().bind(imageContainer.widthProperty().subtract(30));
         iv.fitHeightProperty().bind(imageContainer.heightProperty().subtract(30));
 
-        // Model list for current type
         List<Path> current = new ArrayList<>();
         Map<ToggleButton, GalleryType> toggleType = new HashMap<>();
         toggleType.put(tripsBtn, GalleryType.TRIPS);
@@ -282,7 +326,6 @@ public class MainApp extends Application {
         };
         group.selectedToggleProperty().addListener((obs, o, n) -> refresh.run());
 
-        // Bottom controls
         Button prev = new Button("◀"); prev.getStyleClass().add("nav-button");
         Button next = new Button("▶"); next.getStyleClass().add("nav-button");
         prev.setOnAction(e -> {
@@ -307,7 +350,6 @@ public class MainApp extends Application {
                 GalleryType type = GalleryType.TRIPS;
                 for (var entry : toggleType.entrySet()) if (entry.getKey() == sel) { type = entry.getValue(); break; }
 
-                // ✨ CHANGED: include state.selectedSite so files go to "<SITE>_<type>"
                 AppData.addGalleryPhoto(type, state.selectedMap.getName(), state.selectedSite, file.toPath());
 
                 refresh.run();
@@ -331,10 +373,21 @@ public class MainApp extends Application {
         return createStyledScene(root);
     }
 
+    /**
+     * Sets the image of an ImageView safely from a file path.
+     * @param iv ImageView to update
+     * @param file Path to image file
+     */
     private static void setImageSafe(ImageView iv, Path file) {
         try { iv.setImage(new Image(file.toUri().toString())); } catch (Exception ignored) {}
     }
 
+    /**
+     * Creates a styled scene with the given root pane.
+     * Adds CSS stylesheet.
+     * @param root BorderPane root node
+     * @return Scene with applied stylesheet
+     */
     private Scene createStyledScene(BorderPane root) {
         Scene scene = new Scene(root);
         scene.getStylesheets().add(Objects.requireNonNull(
@@ -342,17 +395,23 @@ public class MainApp extends Application {
         return scene;
     }
 
+    /**
+     * Switches the current scene of the stage.
+     * @param newScene Scene to display
+     */
     private void switchScene(Scene newScene) {
         stage.setScene(newScene);  // Stage size stays as user set it
     }
 
-    // ---------- Sizing helper (uses AppState that's in its own file) ----------
+    /**
+     * Applies persistent sizing to a content container.
+     * Remembers user-resized width/height using AppState.
+     * @param contentContainer Region to apply sizing
+     */
     private void applyPersistentContentSize(Region contentContainer) {
-        // Initialize to remembered size
         contentContainer.setPrefSize(state.contentW.get(), state.contentH.get());
         contentContainer.setMinSize(220, 220); // safety floor for tiny windows
 
-        // When user resizes, update remembered size (ignore 0/NaN during initial layout)
         contentContainer.widthProperty().addListener((o, ov, nv) -> {
             double w = nv == null ? 0 : nv.doubleValue();
             if (w > 0) state.contentW.set(w);
@@ -362,7 +421,6 @@ public class MainApp extends Application {
             if (h > 0) state.contentH.set(h);
         });
 
-        // Optional: bind pref size so scene swaps reuse the exact size
         contentContainer.prefWidthProperty().bind(state.contentW);
         contentContainer.prefHeightProperty().bind(state.contentH);
     }

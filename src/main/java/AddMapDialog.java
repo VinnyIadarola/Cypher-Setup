@@ -1,3 +1,22 @@
+/**
+ * AddMapDialog.java
+ *
+ * This class provides a modal dialog for adding a new Valorant map to the application.
+ * The dialog allows the user to input the map name, select the number of sites (2 or 3),
+ * and choose image files for the map and each site. Upon completion, the map is added
+ * to the application's state via the MapManager.
+ *
+ * Dependencies:
+ * - JavaFX for UI components and dialogs
+ * - AppState and MapManager for application state management
+ * - ValorantMap for map data representation
+ */
+
+/**
+ * A utility class for displaying a modal dialog to add a new Valorant map.
+ * The dialog collects the map name, number of sites, and image files for the map and sites.
+ * On successful input, the map is added to the application's state and the provided callback is executed.
+ */
 import java.nio.file.Path;
 
 import javafx.geometry.Insets;

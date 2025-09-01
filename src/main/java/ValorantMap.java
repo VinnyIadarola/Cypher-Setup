@@ -4,10 +4,9 @@
  * Represents a map in Valorant with its name and site information.
  * Provides methods to retrieve map and site images.
  * 
- * Author: Vincent Iadarola
- * Date: 9/1/2025
+ * @author: Vincent Iadarola
+ * Date: 8/31/2025
  */
-
 import java.nio.file.Path;
 
 import javafx.scene.image.Image;

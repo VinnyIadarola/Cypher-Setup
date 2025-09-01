@@ -1,3 +1,12 @@
+/**
+ * DeleteMapDialog.java
+ * 
+ * Provides a dialog for deleting a Valorant map from the application.
+ * 
+ * @author: Vincent Iadarola
+ * Date: 9/1/2025
+ */
+
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -11,11 +20,17 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 
 public class DeleteMapDialog {
+
+    /**
+     * Displays a modal dialog to delete a selected map from the application.
+     * 
+     * @param owner     The parent stage for the dialog.
+     * @param state     The application state containing the maps.
+     * @param onDeleted A callback to run after successful deletion.
+     */
     static void showAndDelete(Stage owner, AppState state, Runnable onDeleted) {
         Stage d = new Stage();
         d.initOwner(owner); d.initModality(Modality.APPLICATION_MODAL); d.setTitle("Delete Map");
-
-  
 
         ComboBox<ValorantMap> maps = new ComboBox<>(state.maps);
         maps.setMaxWidth(Double.MAX_VALUE);

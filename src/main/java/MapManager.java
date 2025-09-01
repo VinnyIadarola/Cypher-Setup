@@ -4,8 +4,8 @@
  * Manages Valorant map data including loading, adding, and deleting maps.
  * Handles CSV file operations and image storage for maps.
  * 
- * Author: [Your Name]
- * Date: [Date]
+ * @author: Vincent Iadarola
+ * Date: 8/31/2025
  */
 
 import java.io.BufferedReader;
