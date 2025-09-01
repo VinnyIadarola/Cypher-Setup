@@ -1,11 +1,12 @@
-/* Root styling and color scheme */
+/*******************************************************************
+****                         Basic Containers                   ****
+*******************************************************************/
 .root {
-    -fx-background-color: #1a1f2e;
+    -fx-background-color: #0F1922;
     -fx-font-family: 'Segoe UI', 'Roboto', 'Arial', sans-serif;
     -fx-text-fill: #ffffff;
 }
 
-/* === CONTAINERS === */
 .main-container {
     -fx-padding: 16;
     -fx-spacing: 16;
@@ -16,10 +17,7 @@
     -fx-spacing: 20;
 }
 
-/* Give preview/site/gallery containers reasonable minimums so layout stays stable.
-   Images are capped via ImageView.fitWidth/fitHeight bindings in Java. */
 .preview-container, .site-container, .gallery-container {
-    -fx-background-color: rgba(0, 0, 0, 0.2);
     -fx-background-radius: 12;
     -fx-border-color: rgba(74, 77, 106, 0.5);
     -fx-border-width: 2;
@@ -32,34 +30,43 @@
     -fx-min-width: 220;
 }
 
-/* Helps the bottom area breathe on smaller windows */
+
 .bottom-container {
     -fx-padding: 20 0 0 0;
     -fx-spacing: 15;
 }
 
-/* === TYPOGRAPHY === */
+
+
+/*******************************************************************
+****                         Title Styling                      ****
+*******************************************************************/
 .main-title {
     -fx-font-size: 42px;
     -fx-font-weight: bold;
-    -fx-text-fill: #00d4ff;
-    -fx-effect: dropshadow(gaussian, rgba(0, 212, 255, 0.3), 15, 0.5, 0, 3);
+    -fx-text-fill: #FF4654;
+    -fx-effect: dropshadow(gaussian, #500007, 15, 0.5, 0, 3);
 }
 
 .page-title {
     -fx-font-size: 28px;
     -fx-font-weight: bold;
-    -fx-text-fill: #00d4ff;
-    -fx-effect: dropshadow(gaussian, rgba(0, 212, 255, 0.3), 10, 0.4, 0, 2);
+    -fx-text-fill: #FF4654;
 }
 
 .author-label {
-    -fx-text-fill: #b0b3c7;
+    -fx-text-fill: #FF4654;
     -fx-font-size: 16px;
+    -fx-translate-y: -20;
     -fx-font-style: italic;
 }
 
-/* === BUTTONS === */
+
+
+
+/*******************************************************************
+****                         Buttons                            ****
+*******************************************************************/
 .primary-button {
     -fx-background-color: #ff4654;
     -fx-text-fill: white;
@@ -74,17 +81,13 @@
 }
 
 .primary-button:hover {
-    -fx-background-color: #ff6b7a;
+    -fx-background-color: #771e25;
     -fx-scale-x: 1.05;
     -fx-scale-y: 1.05;
-    -fx-effect: dropshadow(gaussian, rgba(255, 70, 84, 0.4), 15, 0.5, 0, 4);
+    -fx-effect: dropshadow(gaussian, rgb(33, 0, 3), 15, 0.5, 0, 4);
 }
 
-.primary-button:pressed {
-    -fx-scale-x: 0.98;
-    -fx-scale-y: 0.98;
-    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.5), 5, 0.3, 0, 1);
-}
+
 
 .secondary-button {
     -fx-background-color: #3c4056;
@@ -102,18 +105,14 @@
 
 .secondary-button:hover {
     -fx-background-color: #4a4d6a;
-    -fx-border-color: #00d4ff;
+    -fx-border-color: #FF4654;
     -fx-scale-x: 1.02;
     -fx-scale-y: 1.02;
 }
 
-.secondary-button:pressed {
-    -fx-scale-x: 0.98;
-    -fx-scale-y: 0.98;
-}
 
-.danger-button {
-    -fx-background-color: #dc3545;
+.delete-button {
+    -fx-background-color: #410007;
     -fx-text-fill: white;
     -fx-font-size: 14px;
     -fx-font-weight: 600;
@@ -124,8 +123,8 @@
     -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.2), 8, 0.3, 0, 2);
 }
 
-.danger-button:hover {
-    -fx-background-color: #e85563;
+.delete-button:hover {
+    -fx-background-color: #7d020f;
     -fx-scale-x: 1.02;
     -fx-scale-y: 1.02;
     -fx-effect: dropshadow(gaussian, rgba(220, 53, 69, 0.4), 12, 0.4, 0, 3);
@@ -136,8 +135,17 @@
     -fx-padding: 10 16;
 }
 
+
+.nav-button:hover {
+    -fx-background-color: #FF4654;
+    -fx-scale-x: 1.1;
+    -fx-scale-y: 1.1;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.4), 15, 0.4, 0, 3);
+
+}
+
 .nav-button {
-    -fx-background-color: #00d4ff;
+    -fx-background-color: #FF4654;
     -fx-text-fill: white;
     -fx-font-size: 20px;
     -fx-font-weight: bold;
@@ -152,19 +160,15 @@
     -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.3), 10, 0.3, 0, 2);
 }
 
-.nav-button:hover {
-    -fx-background-color: #33ddff;
-    -fx-scale-x: 1.1;
-    -fx-scale-y: 1.1;
-    -fx-effect: dropshadow(gaussian, rgba(0, 212, 255, 0.5), 15, 0.5, 0, 3);
-}
 
-.nav-button:pressed {
+/* .nav-button:pressed {
     -fx-scale-x: 1.05;
     -fx-scale-y: 1.05;
-}
+} */
 
-/* === TOGGLE BUTTONS === */
+/*******************************************************************
+****                               Toggles                      ****
+*******************************************************************/
 .site-toggle, .gallery-toggle {
     -fx-background-color: #3c4056;
     -fx-text-fill: #b0b3c7;
@@ -183,23 +187,28 @@
 .site-toggle:hover, .gallery-toggle:hover {
     -fx-background-color: #4a4d6a;
     -fx-text-fill: #ffffff;
-    -fx-border-color: #00d4ff;
+    -fx-border-color: #FF4654;
     -fx-scale-x: 1.02;
     -fx-scale-y: 1.02;
 }
 
-.site-toggle:selected, .gallery-toggle:selected {
-    -fx-background-color: #00d4ff;
+.gallery-toggle:selected {
+    -fx-background-color: #FF4654;
     -fx-text-fill: white;
-    -fx-border-color: #00d4ff;
-    -fx-effect: dropshadow(gaussian, rgba(0, 212, 255, 0.4), 12, 0.5, 0, 3);
+    -fx-border-color: #FF4654;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.4), 15, 0.4, 0, 3);
+
+} 
+
+.gallery-toggle:selected:hover {
+    -fx-background-color: #FF4654;
 }
 
-.site-toggle:selected:hover, .gallery-toggle:selected:hover {
-    -fx-background-color: #33ddff;
-}
 
-/* === LISTVIEW === */
+
+/*******************************************************************
+****                             Map List                       ****
+*******************************************************************/
 .map-list {
     -fx-background-color: rgba(42, 45, 58, 0.8);
     -fx-border-color: #4a4d6a;
@@ -222,15 +231,15 @@
 }
 
 .map-list .scroll-bar:vertical .thumb {
-    -fx-background-color: #00d4ff;
+    -fx-background-color: #FF4654;
     -fx-background-radius: 6;
 }
 
 .map-list .scroll-bar:vertical .thumb:hover {
-    -fx-background-color: #33ddff;
+    -fx-background-color: #FF4654;
 }
 
-/* === LIST CELLS === */
+
 .map-cell {
     -fx-background-color: transparent;
     -fx-text-fill: #ffffff;
@@ -242,16 +251,16 @@
 }
 
 .map-cell:hover {
-    -fx-background-color: rgba(0, 212, 255, 0.1);
-    -fx-text-fill: #00d4ff;
+    -fx-background-color: rgba(255, 0, 0, 0.1);
+    -fx-text-fill: #FF4654;
     -fx-cursor: hand;
-    -fx-effect: dropshadow(gaussian, rgba(0, 212, 255, 0.2), 8, 0.3, 0, 0);
+    -fx-effect: dropshadow(gaussian, rgba(255, 0, 0, 0.2), 8, 0.3, 0, 0);
 }
 
 .map-cell:selected {
-    -fx-background-color: rgba(0, 212, 255, 0.2);
+    -fx-background-color: rgba(255, 0, 0, 0.2);
     -fx-text-fill: #ffffff;
-    -fx-effect: dropshadow(gaussian, rgba(0, 212, 255, 0.3), 10, 0.4, 0, 0);
+    -fx-effect: dropshadow(gaussian,  rgba(255, 0, 0, 0.2), 10, 0.4, 0, 0);
 }
 
 .map-cell:empty {
@@ -259,16 +268,18 @@
     -fx-border-color: transparent;
 }
 
-/* === IMAGES === */
-/* Note: JavaFX doesn't support ImageView fitWidth/fitHeight in CSS, so we bind them in Java.
-   Keep smoothing on via CSS class for clarity. */
+/*******************************************************************
+****                           Images                           ****
+*******************************************************************/
 .map-preview-image,
 .site-preview-image,
 .gallery-image {
     -fx-smooth: true;
 }
 
-/* === LAYOUT BARS === */
+/*******************************************************************
+****                              Bars                      ****
+*******************************************************************/
 .top-bar {
     -fx-padding: 0 0 20 0;
     -fx-spacing: 15;
@@ -295,33 +306,34 @@
     -fx-spacing: 15;
 }
 
-/* === FOCUS STYLES === */
-.primary-button:focused, .secondary-button:focused, .danger-button:focused,
+
+/*******************************************************************
+****                             Focused                      ****
+*******************************************************************/
+/* .primary-button:focused, .secondary-button:focused, .delete-button:focused,
 .site-toggle:focused, .gallery-toggle:focused, .map-list:focused {
     -fx-border-color: #00d4ff;
-}
+} */
 
-/* === SCROLLBAR GENERAL STYLES === */
+/*******************************************************************
+****                            Scrollbars                      ****
+*******************************************************************/
 .scroll-bar .track {
     -fx-background-color: rgba(74, 77, 106, 0.2);
     -fx-background-radius: 6;
 }
 
 .scroll-bar .thumb {
-    -fx-background-color: rgba(0, 212, 255, 0.6);
+    -fx-background-color: rgba(255, 0, 0, 0.6);
     -fx-background-radius: 6;
 }
 
 .scroll-bar .thumb:hover {
-    -fx-background-color: rgba(0, 212, 255, 0.8);
+    -fx-background-color: rgba(255, 0, 0, 0.8);
 }
 
 .scroll-bar .thumb:pressed {
-    -fx-background-color: rgba(0, 212, 255, 1.0);
+    -fx-background-color: rgb(255, 0, 0);
 }
 
-/* === HOVER EFFECTS ENHANCEMENT === */
-.preview-container:hover, .site-container:hover, .gallery-container:hover {
-    -fx-border-color: rgba(0, 212, 255, 0.3);
-    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.5), 20, 0.5, 0, 4);
-}
+

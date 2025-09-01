@@ -1,0 +1,45 @@
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
+import javafx.scene.Scene;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
+import javafx.scene.layout.VBox;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
+
+public class DeleteMapDialog {
+    static void showAndDelete(Stage owner, AppState state, Runnable onDeleted) {
+        Stage d = new Stage();
+        d.initOwner(owner); d.initModality(Modality.APPLICATION_MODAL); d.setTitle("Delete Map");
+
+  
+
+        ComboBox<ValorantMap> maps = new ComboBox<>(state.maps);
+        maps.setMaxWidth(Double.MAX_VALUE);
+        TextField confirm = new TextField(); confirm.setPromptText("Type DELETE to confirm");
+        Button delete = new Button("DELETE"); delete.setDisable(true);
+        delete.disableProperty().bind(confirm.textProperty().isNotEqualTo("DELETE"));
+
+        delete.setOnAction(e -> {
+            String mapName = maps.getValue().getName();
+            if (mapName == null) return;
+            try {
+                MapManager.deleteMap(mapName);
+                onDeleted.run();
+                state.reloadMaps();
+                d.close();
+            } catch (Exception ex) {
+                new Alert(Alert.AlertType.ERROR, "Failed: " + ex.getMessage()).showAndWait();
+            }
+        });
+
+        VBox root = new VBox(10, new Label("Select a map:"), maps, confirm, delete);
+        root.setPadding(new Insets(12));
+        root.setAlignment(Pos.CENTER_RIGHT);
+        d.setScene(new Scene(root, 420, 180));
+        d.showAndWait();
+    }
+}

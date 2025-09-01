@@ -1,3 +1,13 @@
+/**
+ * MapManager.java
+ * 
+ * Manages Valorant map data including loading, adding, and deleting maps.
+ * Handles CSV file operations and image storage for maps.
+ * 
+ * Author: [Your Name]
+ * Date: [Date]
+ */
+
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.IOException;
@@ -5,9 +15,19 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Utility class for managing Valorant maps.
+ * Provides methods to load, add, and delete map data.
+ */
 public final class MapManager {
-    public static List<ValorantMap> load() throws Exception {
 
+    /**
+     * Loads all Valorant maps from the CSV file.
+     * 
+     * @return List of ValorantMap objects.
+     * @throws Exception if an error occurs during file reading.
+     */
+    public static List<ValorantMap> load() throws Exception {
         List<ValorantMap> out = new ArrayList<>();
         try (BufferedReader br = AppData.readCSV()) {
             String line; boolean header = true;
@@ -24,8 +44,16 @@ public final class MapManager {
         return out;
     }
 
-
-
+    /**
+     * Adds a new Valorant map to the CSV file and stores associated images.
+     * 
+     * @param map ValorantMap object to add.
+     * @param mapImage Path to the map image.
+     * @param siteAImage Path to site A image.
+     * @param siteBImage Path to site B image.
+     * @param siteCImage Path to site C image (nullable if map has less than 3 sites).
+     * @throws Exception if an error occurs during file writing or image storage.
+     */
     public static void addMap(
         ValorantMap map, 
         Path mapImage, 
@@ -42,7 +70,6 @@ public final class MapManager {
             csvWriter.flush();
         }
 
-
         siteCImage = (map.has3Sites()) ? siteCImage : null;
         
         AppData.storeMapImgs(
@@ -54,34 +81,30 @@ public final class MapManager {
         );
     }
 
+    /**
+     * Deletes a Valorant map from the CSV file and removes its associated folder.
+     * 
+     * @param mapName Name of the map to delete.
+     * @throws IOException if an error occurs during file operations.
+     */
+    public static void deleteMap(String mapName) throws IOException {
+        List<String> lines;
+        try (BufferedReader br = AppData.readCSV()) {
+            lines = br.lines().toList();
+            br.close();
+        }
 
+        List<String> updated = lines.stream()
+            .filter(line -> !line.startsWith(mapName + ","))
+            .toList();
 
-    public static void deleteMap(ValorantMap map) throws IOException {
-        try (BufferedReader br = AppData.readCSV();
-            BufferedWriter bw = AppData.openCSV(false)) {
-
-            List<String> lines = br.lines().toList();
-
-            List<String> updated = lines.stream()
-                .filter(line -> !line.startsWith(map.getName() + ","))
-                .toList();
-
+        try (BufferedWriter bw = AppData.openCSV(false)) {
             for (String line : updated) {
                 bw.write(line);
                 bw.newLine();
             }
+        }
 
-
-            bw.flush();
-            bw.close();
-            br.close();
-        }   
-
-        AppData.removeMapFolder(map.getName());
+        AppData.removeMapFolder(mapName);
     }
-
-
-
-    
-
 }

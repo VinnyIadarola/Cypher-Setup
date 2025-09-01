@@ -11,6 +11,7 @@ import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 import static java.nio.file.StandardOpenOption.APPEND;
 import static java.nio.file.StandardOpenOption.CREATE;
+import static java.nio.file.StandardOpenOption.TRUNCATE_EXISTING;
 import java.util.List;
 import java.util.Locale;
 import java.util.stream.Collectors;
@@ -76,7 +77,7 @@ public final class AppData {
         if (append) {
             return Files.newBufferedWriter(csv, StandardCharsets.UTF_8, CREATE, APPEND);
         } else {
-            return Files.newBufferedWriter(csv, StandardCharsets.UTF_8, CREATE);
+            return Files.newBufferedWriter(csv, StandardCharsets.UTF_8, CREATE, TRUNCATE_EXISTING);
         }
     }
 
@@ -145,18 +146,24 @@ public final class AppData {
     }
 
 
-    public static void addGalleryPhoto(GalleryType type, String mapName, Path img) {
-        try {
-            String sType = type.toString().toLowerCase(Locale.ROOT);
+    private static Path galleryDir(String mapName, char site, GalleryType type) {
+        String sType = type.toString().toLowerCase(Locale.ROOT); 
+        char s = Character.toUpperCase(site);                   
+        return root.resolve("images").resolve(mapName).resolve(s + "_" + sType);
+    }
 
-            Path dir = root.resolve("images").resolve(mapName).resolve(sType);
+
+    public static void addGalleryPhoto(GalleryType type, String mapName, char site, Path img) {
+        try {
+            Path dir = galleryDir(mapName, site, type);
             Files.createDirectories(dir);
 
             String originalName = img.getFileName().toString();
             int dot = originalName.lastIndexOf('.');
             String ext = (dot >= 0) ? originalName.substring(dot).toLowerCase(Locale.ROOT) : ".img";
 
-            String base = mapName + "_" + sType;
+            // e.g., ascent_A_trips_1.jpg
+            String base = mapName + "_" + Character.toUpperCase(site) + "_" + type.toString().toLowerCase(Locale.ROOT);
 
             int idx = 1;
             Path target;
@@ -166,10 +173,24 @@ public final class AppData {
             } while (Files.exists(target));
 
             Files.copy(img, target);
-
         } catch (IOException e) {
-            e.printStackTrace(); 
+            e.printStackTrace();
         }
+    }
+
+    public static java.util.List<Path> listGalleryPhotos(String mapName, char site, GalleryType type) {
+        try {
+            Path dir = galleryDir(mapName, site, type);
+            if (Files.notExists(dir)) return java.util.List.of();
+            try (var s = Files.list(dir)) {
+                return s.filter(p -> {
+                            String n = p.getFileName().toString().toLowerCase(Locale.ROOT);
+                            return n.endsWith(".png") || n.endsWith(".jpg") || n.endsWith(".jpeg") || n.endsWith(".gif");
+                        })
+                        .sorted()
+                        .collect(java.util.stream.Collectors.toList());
+            }
+        } catch (Exception e) { e.printStackTrace(); return java.util.List.of(); }
     }
 
 
@@ -189,19 +210,6 @@ public final class AppData {
 
     public static Path getRoot() { return root; }
 
-    public static java.util.List<Path> listGalleryPhotos(String mapName, GalleryType type) {
-        try {
-            Path dir = root.resolve("images").resolve(mapName).resolve(type.toString().toLowerCase(java.util.Locale.ROOT));
-            if (java.nio.file.Files.notExists(dir)) return java.util.List.of();
-            try (var s = java.nio.file.Files.list(dir)) {
-                return s.filter(p -> {
-                            String n = p.getFileName().toString().toLowerCase(java.util.Locale.ROOT);
-                            return n.endsWith(".png") || n.endsWith(".jpg") || n.endsWith(".jpeg") || n.endsWith(".gif");
-                        })
-                        .sorted()
-                        .collect(java.util.stream.Collectors.toList());
-            }
-        } catch (Exception e) { e.printStackTrace(); return java.util.List.of(); }
-    }
+
 }
 

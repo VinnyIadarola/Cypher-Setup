@@ -1,0 +1,24 @@
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.control.TextField;
+import javafx.scene.layout.VBox;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
+
+public class DeleteGalleryDialog {
+    static void show(Stage owner, Runnable onDelete) {
+        Stage d = new Stage();
+        d.initOwner(owner); d.initModality(Modality.APPLICATION_MODAL); d.setTitle("Delete Gallery Item");
+        TextField confirm = new TextField(); confirm.setPromptText("Type DELETE then press button");
+        Button ok = new Button("DELETE");
+        ok.disableProperty().bind(confirm.textProperty().isNotEqualTo("DELETE"));
+        ok.setOnAction(e -> { onDelete.run(); d.close(); });
+        VBox root = new VBox(10, confirm, ok);
+        root.setAlignment(Pos.CENTER_RIGHT);
+        root.setPadding(new Insets(12));
+        d.setScene(new Scene(root, 360, 120));
+        d.showAndWait();
+    }
+}
