@@ -42,10 +42,10 @@ clean:
 
 jar:
 	@if not exist $(EXE_DIR) mkdir $(EXE_DIR)
-	$(JAR) $(JARFLAGS) $(EXE_DIR)\CypherSetup.jar $(EXE_DIR)\MANIFEST.MF -C $(BIN_DIR) .
+	$(JAR) $(JARFLAGS) $(EXE_DIR)\CypherSetups.jar $(EXE_DIR)\MANIFEST.MF -C $(BIN_DIR) .
 
 clean-jar:
-	@if exist $(EXE_DIR)\CypherSetup.jar del $(EXE_DIR)\CypherSetup.jar
+	@if exist $(EXE_DIR)\CypherSetups.jar del $(EXE_DIR)\CypherSetups.jar
 
 
 JPACKAGE = jpackage
@@ -54,7 +54,7 @@ app-image:
 	$(JPACKAGE) \
 		--name "Cypher Setup App Image" \
 		--input $(EXE_DIR) \
-		--main-jar CypherSetup.jar \
+		--main-jar CypherSetups.jar \
 		--main-class Launcher \
 		--type app-image \
 		--icon $(EXE_DIR)\icon.ico \
@@ -65,13 +65,13 @@ app-image:
 
 
 clean-app:
-	@if exist "Cypher Setup App Image" rmdir /s /q "Cypher Setup App Image"
+	@if exist "Cypher Setups App Image" rmdir /s /q "Cypher Setups App Image"
 
 win-installer:
 	$(JPACKAGE) \
-		--name "Cypher Setup" \
+		--name "Cypher Setups" \
 		--input $(EXE_DIR) \
-		--main-jar CypherSetup.jar \
+		--main-jar CypherSetups.jar \
 		--main-class Launcher \
 		--type exe \
 		--icon $(EXE_DIR)\icon.ico \
@@ -82,11 +82,11 @@ win-installer:
 		--dest $(EXE_DIR)
 
 clean-installer:
-	@if exist $(EXE_DIR)\"Cypher Setup-1.0.exe" del $(EXE_DIR)\"Cypher Setup-1.0.exe"
+	@if exist $(EXE_DIR)\"Cypher Setups-1.0.exe" del $(EXE_DIR)\"Cypher Setups-1.0.exe"
 
 
 total-installer: clean clean-jar clean-installer all jar win-installer
-	@echo "Full installer build finished."
+	@echo Full installer build finished.
 
-total-clean: clean clean-jar clean-installer c.lean-app
-	@echo "Full clean complete"
+total-clean: clean clean-jar clean-installer clean-app
+	@echo Full clean complete

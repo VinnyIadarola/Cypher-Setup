@@ -7,6 +7,8 @@
  * Date: 9/1/2025
  */
 
+import java.util.Objects;
+
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -15,6 +17,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import javafx.scene.image.Image;
 import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
@@ -30,7 +33,11 @@ public class DeleteMapDialog {
      */
     static void showAndDelete(Stage owner, AppState state, Runnable onDeleted) {
         Stage d = new Stage();
-        d.initOwner(owner); d.initModality(Modality.APPLICATION_MODAL); d.setTitle("Delete Map");
+        d.initOwner(owner); 
+        d.initModality(Modality.APPLICATION_MODAL);
+        d.setTitle("Delete Map");
+        d.getIcons().add(new Image(Objects.requireNonNull(DeleteMapDialog.class.getResource("images/icon.png")).toExternalForm()));
+
 
         ComboBox<ValorantMap> maps = new ComboBox<>(state.maps);
         maps.setMaxWidth(Double.MAX_VALUE);

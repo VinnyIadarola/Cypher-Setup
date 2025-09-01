@@ -58,7 +58,7 @@ public class MainApp extends Application {
         this.stage = primaryStage;
         AppData.ensureDefaults();
         state.reloadMaps();
-        stage.setTitle("Cypher Setup");
+        stage.setTitle("Cypher Setups");
         stage.getIcons().add(new Image(Objects.requireNonNull(getClass().getResource("images/icon.png")).toExternalForm()));
 
         stage.setMinWidth(600);

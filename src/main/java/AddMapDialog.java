@@ -18,6 +18,7 @@
  * On successful input, the map is added to the application's state and the provided callback is executed.
  */
 import java.nio.file.Path;
+import java.util.Objects;
 
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -28,6 +29,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.RadioButton;
 import javafx.scene.control.TextField;
 import javafx.scene.control.ToggleGroup;
+import javafx.scene.image.Image;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.FileChooser;
@@ -37,7 +39,11 @@ import javafx.stage.Stage;
 class AddMapDialog {
     static void showAndAdd(Stage owner, AppState state, Runnable onAdded) {
         Stage d = new Stage();
-        d.initOwner(owner); d.initModality(Modality.APPLICATION_MODAL); d.setTitle("Add Map");
+        d.initOwner(owner); 
+        d.initModality(Modality.APPLICATION_MODAL); 
+        d.setTitle("Add Map");
+        d.getIcons().add(new Image(Objects.requireNonNull(AddMapDialog.class.getResource("images/icon.png")).toExternalForm()));
+
 
         TextField name = new TextField(); name.setPromptText("Map name (e.g., Ascent)");
         ToggleGroup sitesTG = new ToggleGroup();

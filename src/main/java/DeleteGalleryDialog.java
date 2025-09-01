@@ -7,11 +7,14 @@
  * @author: Vincent Iadarola
  * Date: 9/1/2025
  */
+import java.util.Objects;
+
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
+import javafx.scene.image.Image;
 import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
@@ -28,6 +31,8 @@ public class DeleteGalleryDialog {
         d.initOwner(owner);
         d.initModality(Modality.APPLICATION_MODAL);
         d.setTitle("Delete Gallery Item");
+        d.getIcons().add(new Image(Objects.requireNonNull(DeleteGalleryDialog.class.getResource("images/icon.png")).toExternalForm()));
+
         TextField confirm = new TextField();
         confirm.setPromptText("Type DELETE then press button");
         Button ok = new Button("DELETE");
