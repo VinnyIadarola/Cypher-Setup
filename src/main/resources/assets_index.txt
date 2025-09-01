@@ -1,0 +1,9 @@
+map_details.csv
+images/ascent/map.jpg
+images/ascent/siteA.jpg
+images/ascent/siteB.jpg
+images/ascent/trips/trips_demo.jpg
+images/ascent/cameras/cameras_demo.jpg
+images/ascent/oneways/oneways_demo.jpg
+DEFAULTS_LOADED.txt
+
